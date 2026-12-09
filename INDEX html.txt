@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEMH.OFICIAL | Rosas Eternas & Detalles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { background-color: #121216; color: #f4f4f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .gold-glow { box-shadow: 0 0 25px rgba(212, 175, 55, 0.25); }
+    .card-dark { background-color: #1a1a20; border: 1px solid #2a2a33; transition: transform 0.2s, border-color 0.2s; }
+    .card-dark:hover { transform: translateY(-3px); border-color: #e11d48; }
+  </style>
+</head>
+<body class="pb-20">
+
+  <!-- Banner Superior -->
+  <div class="relative w-full h-56 sm:h-72 bg-gradient-to-r from-rose-950 via-neutral-900 to-amber-950 overflow-hidden">
+    <img src="img/portada-rosas.jpg" onerror="this.style.display='none'" alt="Portada Rosas Eternas" class="w-full h-full object-cover opacity-55" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-black/40"></div>
+    <div class="absolute top-4 left-4 right-4 flex justify-between items-center text-xs sm:text-sm text-amber-300 font-semibold">
+      <span class="bg-black/60 backdrop-blur px-3 py-1 rounded-full border border-amber-500/30"><i class="fa-solid fa-sparkles mr-1"></i> Hechas 100% a mano</span>
+      <span class="bg-black/60 backdrop-blur px-3 py-1 rounded-full border border-rose-500/30"><i class="fa-solid fa-truck-fast mr-1"></i> Envíos a todo Lima</span>
+    </div>
+  </div>
+
+  <!-- Perfil de Marca (Igual al estilo de tu catálogo) -->
+  <div class="max-w-5xl mx-auto px-4 -mt-16 relative z-10 text-center">
+    <div class="w-28 h-28 mx-auto rounded-full border-4 border-amber-400 bg-neutral-900 overflow-hidden gold-glow flex items-center justify-center">
+      <img src="img/logo-jemh.jpg" onerror="this.src='https://placehold.co/200x200/18181b/fbbf24?text=JEMH'" alt="Logo JEMH.OFICIAL" class="w-full h-full object-cover" />
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-3 tracking-wide">JEMH.OFICIAL • Rosas Eternas</h1>
+    <p class="text-sm text-zinc-300 mt-1">Elige tu ramo favorito, personaliza el color y pide directo por WhatsApp</p>
+
+    <!-- Ubicación y Cómo llegar -->
+    <div class="mt-2 flex flex-col items-center gap-2">
+      <span class="text-xs text-amber-300 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Chorrillos, Lima - Perú</span>
+      <a href="https://maps.google.com/?q=Chorrillos,Lima,Peru" target="_blank" class="bg-white text-black text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-zinc-200 transition inline-flex items-center gap-1.5">
+        <i class="fa-solid fa-map-pin text-rose-600"></i> Cómo llegar / Punto de entrega
+      </a>
+    </div>
+
+    <!-- Redes Sociales -->
+    <div class="mt-4">
+      <p class="text-xs text-zinc-400 mb-2">Redes sociales</p>
+      <div class="flex justify-center gap-2.5">
+        <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-sm hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://tiktok.com" target="_blank" class="w-8 h-8 rounded-lg bg-black border border-zinc-700 flex items-center justify-center text-white text-sm hover:scale-110 transition"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm hover:scale-110 transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/51931083636" target="_blank" class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white text-sm hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buscador y Filtros -->
+  <div class="max-w-5xl mx-auto px-4 mt-7 flex flex-col sm:flex-row items-center gap-3">
+    <div class="relative w-full sm:w-72">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+      <input id="buscador" oninput="renderProductos()" type="text" placeholder="¿Qué detalle estás buscando?" class="w-full bg-[#1a1a20] border border-zinc-700 rounded-xl pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+    </div>
+
+    <div class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-1">
+      <button onclick="setCategoria('todos', this)" class="tab-btn bg-amber-300 text-black font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Todos</button>
+      <button onclick="setCategoria('ramos', this)" class="tab-btn bg-[#1a1a20] border border-zinc-700 text-zinc-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap hover:border-amber-400">RAMOS CLÁSICOS</button>
+      <button onclick="setCategoria('buchones', this)" class="tab-btn bg-[#1a1a20] border border-zinc-700 text-zinc-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap hover:border-amber-400">RAMOS BUCHONES</button>
+      <button onclick="setCategoria('cajas', this)" class="tab-btn bg-[#1a1a20] border border-zinc-700 text-zinc-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap hover:border-amber-400">CAJAS & GIRASOLES</button>
+    </div>
+  </div>
+
+  <!-- Grid de Productos -->
+  <main id="grid-productos" class="max-w-5xl mx-auto px-4 mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></main>
+
+  <!-- Botón Flotante Carrito -->
+  <button onclick="toggleCarrito(true)" class="fixed bottom-5 right-5 bg-amber-200 hover:bg-amber-300 text-black font-extrabold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 z-40 transition">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span>Carrito</span>
+    <span id="badge-carrito" class="bg-black text-amber-300 text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+  </button>
+
+  <!-- Modal Detalles del Producto -->
+  <div id="modal-detalle" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#1a1a20] border border-zinc-700 rounded-2xl max-w-md w-full p-5 relative">
+      <button onclick="cerrarDetalle()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
+      <img id="det-img" src="" class="w-full h-52 object-cover rounded-xl mb-4" />
+      <h3 id="det-titulo" class="text-lg font-bold text-amber-400"></h3>
+      <p id="det-desc" class="text-xs text-zinc-300 mt-2 leading-relaxed"></p>
+      <div class="mt-4 bg-zinc-900 p-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 space-y-1">
+        <p><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Incluye tarjeta personalizada con dedicatoria</p>
+        <p><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Cinta satinada de alta calidad (no se marchita)</p>
+        <p><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Entrega en Chorrillos o delivery a todo Lima</p>
+      </div>
+      <button onclick="cerrarDetalle()" class="mt-4 w-full bg-amber-400 text-black font-bold py-2.5 rounded-xl text-xs">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Panel Lateral Deslizable del Carrito (Igual al estilo blanco limpio de tu captura) -->
+  <div id="drawer-overlay" onclick="toggleCarrito(false)" class="hidden fixed inset-0 bg-black/70 z-50 transition-opacity"></div>
+  <aside id="drawer-carrito" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white text-zinc-900 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+    <div class="p-5 border-b border-zinc-200 flex justify-between items-center">
+      <h2 class="text-lg font-extrabold text-zinc-900">Tu pedido</h2>
+      <button onclick="toggleCarrito(false)" class="text-zinc-400 hover:text-black text-2xl leading-none">&times;</button>
+    </div>
+
+    <div id="lista-carrito" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 border-t border-zinc-200 bg-zinc-50 space-y-3">
+      <!-- Datos rápidos del cliente -->
+      <input id="inp-nombre" type="text" placeholder="Tu nombre completo" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-900 focus:outline-none focus:border-emerald-500" />
+      <input id="inp-distrito" type="text" placeholder="Distrito de entrega (Ej. Chorrillos, Surco, Miraflores)" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-900 focus:outline-none focus:border-emerald-500" />
+      <input id="inp-dedicatoria" type="text" placeholder="Texto corto para tarjeta (Opcional)" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-900 focus:outline-none focus:border-emerald-500" />
+      
+      <select id="inp-pago" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-xs text-zinc-900 font-medium">
+        <option value="Yape">Pago con Yape</option>
+        <option value="Plin">Pago con Plin</option>
+        <option value="Interbank">Transferencia Interbank</option>
+        <option value="BCP">Transferencia BCP</option>
+      </select>
+
+      <div class="flex justify-between items-center pt-1">
+        <span class="text-sm font-bold text-zinc-600">Total</span>
+        <span class="text-lg font-extrabold text-zinc-900">S/<span id="total-drawer">0</span></span>
+      </div>
+
+      <button onclick="pedirWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-zinc-950 font-extrabold py-3 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition">
+        <span>Pedir por WhatsApp</span>
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const TELEFONO = "51931083636";
+    let categoriaActual = "todos";
+    let carrito = [];
+
+    // COLORES DISPONIBLES PARA PERSONALIZAR CADA RAMO
+    const COLORES = [
+      { nombre: "Rojo Pasión", hex: "#dc2626" },
+      { nombre: "Rosado", hex: "#f472b6" },
+      { nombre: "Azul Rey", hex: "#2563eb" },
+      { nombre: "Negro", hex: "#18181b" },
+      { nombre: "Blanco", hex: "#f8fafc" },
+      { nombre: "Dorado", hex: "#eab308" }
+    ];
+
+    // EDITA AQUÍ TUS PRODUCTOS, FOTOS Y PRECIOS REALES
+    const PRODUCTOS = [
+      {
+        id: 1,
+        nombre: "Ramo 6 Rosas Eternas + Envoltura Coreana",
+        categoria: "ramos",
+        precio: 28,
+        mayorista: "3+ und. S/24 c/u",
+        img: "img/ramo6.jpg",
+        fallback: "https://placehold.co/500x360/271018/fda4af?text=Ramo+6+Rosas+Eternas",
+        desc: "Ramo delicado de 6 rosas hechas a mano con cinta satinada, papel coreano impermeable y tarjeta dedicatoria."
+      },
+      {
+        id: 2,
+        nombre: "Ramo 12 Rosas Eternas + Mariposas",
+        categoria: "ramos",
+        precio: 48,
+        mayorista: "3+ und. S/42 c/u",
+        img: "img/ramo12.jpg",
+        fallback: "https://placehold.co/500x360/271018/fda4af?text=Ramo+12+Rosas+Eternas",
+        desc: "Nuestro modelo más pedido: 12 rosas eternas con mariposas doradas 3D, envoltura de lujo y tarjeta personalizada."
+      },
+      {
+        id: 3,
+        nombre: "Ramo Buchón 24 Rosas + Corona + Luces LED",
+        categoria: "buchones",
+        precio: 85,
+        mayorista: "2+ und. S/78 c/u",
+        img: "img/ramo24.jpg",
+        fallback: "https://placehold.co/500x360/2a1808/fcd34d?text=Ramo+Buchon+24+Rosas",
+        desc: "Ramo buchón de impacto con 24 rosas eternas, corona metálica, luces LED cálidas y cinta personalizada con nombre."
+      },
+      {
+        id: 4,
+        nombre: "Ramo Buchón 36 Rosas Imperial",
+        categoria: "buchones",
+        precio: 120,
+        mayorista: "Incluye delivery Chorrillos",
+        img: "img/ramo36.jpg",
+        fallback: "https://placehold.co/500x360/2a1808/fcd34d?text=Ramo+36+Rosas+Imperial",
+        desc: "Arreglo gigante de 36 rosas satinadas, corona reina, mariposas doradas, luces LED y dedicatoria impresa."
+      },
+      {
+        id: 5,
+        nombre: "Caja Corazón 15 Rosas + Chocolates Ferrero",
+        categoria: "cajas",
+        precio: 65,
+        mayorista: "2+ und. S/58 c/u",
+        img: "img/caja-corazon.jpg",
+        fallback: "https://placehold.co/500x360/290d16/fb7185?text=Caja+Corazon+%2B+Ferrero",
+        desc: "Caja rígida en forma de corazón con 15 rosas eternas y compartimento con bombones Ferrero Rocher."
+      },
+      {
+        id: 6,
+        nombre: "Ramo 3 Girasoles Eternos + 3 Rosas",
+        categoria: "cajas",
+        precio: 38,
+        mayorista: "3+ und. S/33 c/u",
+        img: "img/girasoles.jpg",
+        fallback: "https://placehold.co/500x360/261d05/fde047?text=Girasoles+%2B+Rosas+Eternas",
+        desc: "Combinación brillante de 3 girasoles tejidos/satinados con 3 rosas eternas, ideal para cumpleaños y amistad."
+      }
+    ];
+
+    // Guarda el color seleccionado por producto
+    const colorSeleccionado = {};
+    PRODUCTOS.forEach(p => colorSeleccionado[p.id] = COLORES[0].nombre);
+
+    function setCategoria(cat, btn) {
+      categoriaActual = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.className = "tab-btn bg-[#1a1a20] border border-zinc-700 text-zinc-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap hover:border-amber-400";
+      });
+      btn.className = "tab-btn bg-amber-300 text-black font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap";
+      renderProductos();
+    }
+
+    function elegirColor(prodId, colorNombre) {
+      colorSeleccionado[prodId] = colorNombre;
+      renderProductos();
+    }
+
+    function renderProductos() {
+      const q = document.getElementById("buscador").value.toLowerCase().trim();
+      const grid = document.getElementById("grid-productos");
+
+      const filtrados = PRODUCTOS.filter(p => {
+        const matchCat = categoriaActual === "todos" || p.categoria === categoriaActual;
+        const matchText = p.nombre.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtrados.map(p => {
+        const activo = colorSeleccionado[p.id];
+        return `
+          <div class="card-dark rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="relative">
+              <img src="${p.img}" onerror="this.src='${p.fallback}'" alt="${p.nombre}" class="w-full h-48 object-cover" />
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-white">${p.nombre}</h3>
+                <button onclick="verDetalle(${p.id})" class="text-[11px] text-amber-300 underline mt-1 hover:text-amber-200">Detalles del producto</button>
+
+                <!-- Selector de Color -->
+                <div class="mt-3 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    ${COLORES.map(c => `
+                      <button onclick="elegirColor(${p.id}, '${c.nombre}')" title="${c.nombre}"
+                        style="background-color:${c.hex}"
+                        class="w-4 h-4 rounded-full border ${activo === c.nombre ? 'ring-2 ring-amber-400 border-white scale-110' : 'border-zinc-500'} transition">
+                      </button>
+                    `).join("")}
+                  </div>
+                  <span class="text-[11px] text-zinc-400">${activo}</span>
+                </div>
+
+                <!-- Etiqueta Precio Mayorista -->
+                <div class="mt-3">
+                  <span class="inline-block bg-zinc-800/90 border border-zinc-700 text-zinc-300 text-[10px] px-2.5 py-0.5 rounded-full">
+                    ${p.mayorista}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Precio y Botón Agregar al Carrito -->
+              <div class="mt-3 pt-2 flex items-center justify-between">
+                <span class="bg-zinc-900 border border-zinc-800 text-amber-200 font-extrabold text-sm px-3 py-1 rounded-lg">
+                  S/${p.precio}
+                </span>
+                <button onclick="agregarAlCarrito(${p.id})" class="w-9 h-9 rounded-full bg-amber-200 hover:bg-amber-300 text-black flex items-center justify-center shadow transition" title="Agregar al carrito">
+                  <i class="fa-solid fa-cart-plus text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function verDetalle(id) {
+      const p = PRODUCTOS.find(x => x.id === id);
+      document.getElementById("det-img").src = p.img;
+      document.getElementById("det-img").onerror = function() { this.src = p.fallback; };
+      document.getElementById("det-titulo").innerText = p.nombre;
+      document.getElementById("det-desc").innerText = p.desc;
+      document.getElementById("modal-detalle").classList.remove("hidden");
+    }
+
+    function cerrarDetalle() {
+      document.getElementById("modal-detalle").classList.add("hidden");
+    }
+
+    function agregarAlCarrito(id) {
+      const p = PRODUCTOS.find(x => x.id === id);
+      const color = colorSeleccionado[id];
+      const clave = `${id}-${color}`;
+
+      const existe = carrito.find(item => item.clave === clave);
+      if (existe) {
+        existe.cant++;
+      } else {
+        carrito.push({ clave, id: p.id, nombre: p.nombre, color, precio: p.precio, img: p.img, fallback: p.fallback, cant: 1 });
+      }
+      actualizarCarrito();
+      toggleCarrito(true);
+    }
+
+    function cambiarCantidad(clave, delta) {
+      const idx = carrito.findIndex(i => i.clave === clave);
+      if (idx === -1) return;
+      carrito[idx].cant += delta;
+      if (carrito[idx].cant <= 0) carrito.splice(idx, 1);
+      actualizarCarrito();
+    }
+
+    function eliminarItem(clave) {
+      carrito = carrito.filter(i => i.clave !== clave);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const totalItems = carrito.reduce((s, i) => s + i.cant, 0);
+      const totalSoles = carrito.reduce((s, i) => s + i.precio * i.cant, 0);
+
+      document.getElementById("badge-carrito").innerText = totalItems;
+      document.getElementById("total-drawer").innerText = totalSoles;
+
+      const cont = document.getElementById("lista-carrito");
+      if (carrito.length === 0) {
+        cont.innerHTML = `<p class="text-center text-zinc-400 text-xs py-10">Aún no has agregado ramos a tu pedido.</p>`;
+        return;
+      }
+
+      cont.innerHTML = carrito.map(i => `
+        <div class="flex items-start gap-3 border-b border-zinc-100 pb-3">
+          <img src="${i.img}" onerror="this.src='${i.fallback}'" class="w-14 h-14 rounded-lg object-cover border border-zinc-200" />
+          <div class="flex-1">
+            <div class="flex justify-between items-start">
+              <h4 class="text-xs font-bold text-zinc-900 leading-snug">${i.nombre} <span class="text-zinc-500 font-normal">· ${i.color}</span></h4>
+              <button onclick="eliminarItem('${i.clave}')" class="text-zinc-400 hover:text-rose-500 text-xs ml-2">&times;</button>
+            </div>
+            <p class="text-[11px] text-zinc-500 mt-0.5">S/${i.precio} c/u</p>
+            <div class="flex justify-between items-center mt-2">
+              <div class="inline-flex items-center border border-zinc-300 rounded-full px-2 py-0.5 text-xs gap-3">
+                <button onclick="cambiarCantidad('${i.clave}', -1)" class="font-bold text-zinc-600">-</button>
+                <span class="font-semibold">${i.cant}</span>
+                <button onclick="cambiarCantidad('${i.clave}', 1)" class="font-bold text-zinc-600">+</button>
+              </div>
+              <span class="text-xs font-extrabold text-zinc-900">S/${i.precio * i.cant}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCarrito(abrir) {
+      const overlay = document.getElementById("drawer-overlay");
+      const drawer = document.getElementById("drawer-carrito");
+      if (abrir) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function pedirWhatsApp() {
+      if (carrito.length === 0) return alert("Agrega al menos un ramo antes de enviar el pedido.");
+      const nombre = document.getElementById("inp-nombre").value.trim() || "No especificado";
+      const distrito = document.getElementById("inp-distrito").value.trim() || "Por coordinar";
+      const dedicatoria = document.getElementById("inp-dedicatoria").value.trim() || "Sin tarjeta";
+      const pago = document.getElementById("inp-pago").value;
+      const total = carrito.reduce((s, i) => s + i.precio * i.cant, 0);
+
+      let msg = `Hola *JEMH.OFICIAL*, quiero pedir estos detalles de *Rosas Eternas*:%0A%0A`;
+      carrito.forEach(i => {
+        msg += `🌹 ${i.cant}x ${i.nombre} (${i.color}) — S/${i.precio * i.cant}%0A`;
+      });
+      msg += `%0A*Total:* S/${total}%0A`;
+      msg += `*Cliente:* ${nombre}%0A`;
+      msg += `*Entrega:* ${distrito}%0A`;
+      msg += `*Dedicatoria:* ${dedicatoria}%0A`;
+      msg += `*Método de pago:* ${pago}%0A%0A¿Me confirmas disponibilidad para yapear/transferir?`;
+
+      window.open(`https://wa.me/${TELEFONO}?text=${msg}`, "_blank");
+    }
+
+    renderProductos();
+  </script>
+</body>
+</html>
